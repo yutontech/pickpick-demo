@@ -1,6 +1,6 @@
 /* 共用：工具、範例資料、計價與時段邏輯 */
 'use strict';
-const KEY='pickpick-demo-v3';
+const KEY='pickpick-demo-v4';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -43,7 +43,7 @@ const I = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>'
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-Object.assign(I,{cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>'});
+Object.assign(I,{chat:'<path d="M12 4c-4.970 0-9 3.130-9 7 0 2.400 1.560 4.520 3.940 5.780L6 20l3.700-2.300c.750.140 1.520.200 2.300.200 4.970 0 9-3.130 9-7s-4.030-7-9-7z"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>'});
 let S;
 
 const COLORS=[['ok','綠色'],['pink','粉紅'],['blue','藍色'],['warn','黃色'],['purple','紫色'],['off','灰色']];
@@ -68,7 +68,7 @@ function seed(){
       {id:'machine',name:'發球機練習區',short:'發球機',img:'machine.jpg',open:true,desc:'1/4 面場地配專業發球機，丁克、截擊、吊高、定點都能自己練。',gear:['專業發球機','冷氣與風扇','獨立廁所','桌 1 張、椅 4 張'],
        wd:[[0,2,350],[6,18,350],[18,24,450]],we:[[0,2,350],[6,18,450],[18,24,450]],max:2}],
     members:[],orders:[],events:[],blocks:[],wait:[]};
-  ['林小晴','陳柏宇','張雅雯','黃志豪','吳佩珊','劉冠廷','蔡宜君','許家銘','鄭心怡','謝承翰','郭子瑜','洪偉哲','周品妍','高子翔'].forEach((n,i)=>S.members.push({id:'M'+(i+1),name:n,phone:'0900-000-'+p2(i+1).padStart(3,'1'),email:`member${i+1}@example.com`,joined:joinOf(i),level:['2.0','2.5','3.0','3.5'][i%4],note:i===3?'固定週四晚上，常用轉帳':'' }));
+  ['林小晴','陳柏宇','張雅雯','黃志豪','吳佩珊','劉冠廷','蔡宜君','許家銘','鄭心怡','謝承翰','郭子瑜','洪偉哲','周品妍','高子翔'].forEach((n,i)=>S.members.push({id:'M'+(i+1),name:n,phone:'0900-000-'+p2(i+1).padStart(3,'1'),email:`member${i+1}@example.com`,joined:joinOf(i),...(i&&i<9?{line:{uid:'U'+i,name:n,friend:i%4!==3}}:{}),level:['2.0','2.5','3.0','3.5'][i%4],note:i===3?'固定週四晚上，常用轉帳':'' }));
   const next=w=>{let d=addD(T,2);while(dow(d)!==w)d=addD(d,1);return d};
   const ser=(d,n,a,b)=>Array.from({length:n},(_,i)=>({date:addD(d,7*i),a,b}));
   S.events=[
