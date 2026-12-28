@@ -37,7 +37,7 @@ const TOUR_STEPS = [
   { say: '前往會員管理', via: '.side a[href="#admin-members"]', h: 'admin-members', who: '店家', t: '會員管理', d: '搜尋會員、看預約與消費紀錄、代客預約、停用；改了會員資料，相關訂單一起更新。', spot: '#mlist', hv: '#mlist tbody tr' },
   { say: '前往報表', via: '.side a[href="#admin-reports"]', h: 'admin-reports', who: '店家', t: '營運報表', d: '近 28 天營收、場地與課程占比、各時段使用率，調整價格和排課都有依據。', spot: '.kpi', hv: '.kpi>div' },
   { say: '前往場地與價格', via: '.side a[href="#admin-settings"]', h: 'admin-settings', who: '店家', t: '價格與規則自己改', d: '平日、假日各時段的價格，取消時限、國定假日和前台公告都在這裡，儲存後前台立刻生效。', spot: '.adm .cols', hv: 'form[data-v=court] input[type=number]' },
-  { say: '回到角色選擇', h: 'start', who: '導覽結束', t: '換你試試看', d: '導覽結束後資料會還原。選任一角色就能自由操作，隨時可以按「重置」回到初始資料。', spot: '.lr>div', last: true }
+  { say: '回到角色選擇', h: 'start', who: '導覽結束', t: '三種角色，同一份資料', d: '客人訂的場地、報名的課程，店家後台立刻看到；店家改的價格、課程和標籤，前台立刻更新。導覽結束後資料會還原，可以選任一角色自己操作。', spot: '.lr>div', last: true }
 ];
 const tourOn = i => TOUR && TOUR.i === i;
 
