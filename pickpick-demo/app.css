@@ -125,3 +125,8 @@ body.touring #app{padding-bottom:230px}
 #app{min-height:100vh;display:flex;flex-direction:column}#app>main,#app>.adm{flex:1}
 #app>main:has(.narrow){display:grid;place-items:center;padding:32px 16px}#app>main>.narrow{margin:0;width:min(460px,100%)}
 #app>main:has(.narrow)+footer>div{justify-content:center;text-align:center}
+/* 假日：粉紅底＋標籤，一眼看出來 */
+.day.hol:not(.on){background:#fde4ec}.day.hol:not(.on) b{color:var(--p)}.day em{font-style:normal;font-size:11px;font-weight:600;color:var(--p);line-height:1}.day.on em{color:#ffd1df}
+.mon .hol:not(:disabled):not(.on){background:#fde4ec}.mon .hol:disabled{background:none}
+.mleg{display:grid;gap:6px;font-size:13px;color:var(--mut)}.mleg span{display:flex;gap:8px;align-items:baseline}.mleg b{color:var(--hd);font-weight:600;white-space:nowrap}.sw{width:14px;height:14px;border-radius:4px;background:#fde4ec;border:1px solid #f5a8c0;flex:none;align-self:center}
+@media(max-width:480px){.mon .u{display:none}}
