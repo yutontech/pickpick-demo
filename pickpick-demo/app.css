@@ -121,3 +121,7 @@ body.touring #app{padding-bottom:230px}
 .lauth{display:grid;gap:14px}.demo-note{background:#fff6e2;color:#6b4a00;border-radius:10px;padding:10px 14px;font-size:14px}.lapp{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:12px;padding:14px}.lapp img{width:88px;background:#fff;border-radius:8px;padding:6px}.lapp b,.lapp small{display:block}.lapp small{color:var(--mut)}.lperm li{padding:6px 0 6px 22px;position:relative}.lperm li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:#06c755}.lauth .act{margin:0}
 .lnk{display:flex;gap:12px;align-items:center;background:#e9f9ef;color:#0b5c2c;border-radius:12px;padding:12px 14px}.lnk span{flex:1}.lnk small{display:block;color:var(--mut)}.lnk.off{background:var(--soft);color:var(--ink)}.lchip{margin-left:8px;font-size:11px;padding:1px 8px}
 .demo-sc{margin-top:18px;padding-top:16px;border-top:1px dashed #d5dbe3;display:grid;gap:8px}.demo-sc small{color:var(--mut);text-align:center}
+/* 整頁上下撐滿：頁尾貼底；登入頁卡片上下左右置中 */
+#app{min-height:100vh;display:flex;flex-direction:column}#app>main,#app>.adm{flex:1}
+#app>main:has(.narrow){display:grid;place-items:center;padding:32px 16px}#app>main>.narrow{margin:0;width:min(460px,100%)}
+#app>main:has(.narrow)+footer>div{justify-content:center;text-align:center}
