@@ -21,7 +21,13 @@ function moveDlg(o,d){d=d||(o.date>today()?o.date:today());const n=o.b-o.a,hs=HO
   open(`${dlgHead('改期')}<p>${esc(what(o))}，原訂 ${fd(o.date)} ${span(o.a,o.b)}</p><label class="far">新日期 <input type="date" id="mvd" data-c="mvd" data-v="${o.id}" min="${today()}" max="${addD(today(),S.set.ahead)}" value="${d}"></label><h4>${fd(d)} 可改的 ${n} 小時時段</h4><div class="slots">${hs.map(h=>{const df=quote(o.space,d,h,h+n,o.people).amount-o.amount;return `<button class="slot" data-a="moved" data-v="${o.id}|${d}|${h}"><b>${hh(h)}</b><small>${df?(df>0?'補 ':'退 ')+money(Math.abs(df)):'無差額'}</small></button>`}).join('')||'<p class="empty">這天沒有足夠的連續時段，換一天試試。</p>'}</div>`)}
 const cancelIt=(o,why)=>{const paid=o.status==='paid';o.status='cancelled';if(paid)o.refund='待退款';close();done2(why||(paid?'已取消，等待店家退款':'已取消預約'))};
 
+let lineFriend=true;
 const A={
+  line(){const ex=S.members.find(x=>x.line?.uid==='demo');open(`${dlgHead('LINE 授權')}<div class="lauth"><p class="demo-note">示範畫面：正式版會跳到 LINE 的授權頁，在 LINE 裡打開則會自動略過這一步。</p><div class="lapp"><img src="logo.png" alt=""><div><b>PickPick 預約系統</b><small>想取得你的 LINE 資料</small></div></div><ul class="lperm"><li>顯示名稱與大頭貼</li><li>LINE 使用者 ID（用來辨識你的會員帳號）</li></ul><label class="chk"><input type="checkbox" id="lf" checked><span>加入 PickPick 官方帳號好友，接收預約成功、開打前提醒等通知</span></label><div class="act"><button class="btn big lineb" data-a="lineok">同意並登入</button></div><p class="mut">${ex?`這個 LINE 帳號已經綁定會員「${esc(ex.name)}」，會直接登入。`:'第一次用 LINE 登入，下一步會請你補填手機。'}</p></div>`)},
+  lineok(){lineFriend=!!$('#lf')?.checked;const ex=S.members.find(x=>x.line?.uid==='demo'),cur=me();
+    if(ex){ex.line.friend=lineFriend;S.me=ex.id;toast('已用 LINE 登入');return logged()}
+    if(cur){cur.line={uid:'demo',name:cur.name,friend:lineFriend};save();draw();close();return toast('已綁定 LINE')}
+    open(`${dlgHead('補填手機')}<p>嗨，<b>陳怡安</b>（LINE 名稱）！LINE 不提供手機號碼，第一次登入請補填，之後用 LINE 登入就不用再填。</p><form class="form" data-f="lineph"><label>姓名<input name="name" id="ln" required maxlength="20" value="陳怡安"></label><label>手機<input name="phone" id="lp" required inputmode="tel" placeholder="0900-000-000"></label><p class="mut">手機如果已經是會員，會自動綁定原本的會員資料。</p><button class="btn big">完成登入</button></form>`)},
   tour(){tourStart()},
   role(v){const[r,m]=v.split('|');if(m)S.me=m;save();location.hash=r},
   menu(){$('.adm').classList.toggle('open')},
@@ -75,6 +81,7 @@ const A={
 const monday=d=>addD(d,-((dow(d)+6)%7));
 const err=(f,t)=>{$('.err',f).textContent=t};
 const F={
+  lineph(d){if(tel(d.phone).length<9)return toast('請輸入完整的手機號碼');let x=S.members.find(y=>tel(y.phone)===tel(d.phone));const bound=!!x;if(!x){x={id:'M'+(S.members.length+1),name:d.name.trim(),phone:d.phone.trim(),email:'',level:'2.0',note:'',joined:today()};S.members.push(x)}x.line={uid:'demo',name:'陳怡安',friend:lineFriend};S.me=x.id;toast(bound?`已綁定原本的會員「${x.name}」`:'已用 LINE 建立會員');logged()},
   kadd(d){const n=d.name.trim(),b=kbad(n,-1);if(b)return toast(b);tl().push({name:n,color:d.color});kset(`已新增「${n}」`)},
   kmove(d,v){const k=tl()[v],f=W.tg;S.events.forEach(e=>{if(e[f]===k.name)e[f]=d.to});tl().splice(v,1);kset(`已刪除「${k.name}」，活動改為「${d.to}」`)},
   pay(d){if(!free(U.space,U.date,U.a,U.b)||at(U.date,U.a)<=Date.now()){close();return toast('這個時段剛被訂走了，請重新選擇')}const o=newOrder({type:'space',space:U.space,date:U.date,a:U.a,b:U.b,people:U.people,...quote(U.space,U.date,U.a,U.b,U.people),pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid'});Object.assign(me(),{pay:d.pay,inv:d.inv});U.a=U.b=null;U.tab='up';save();draw();done(o)},
