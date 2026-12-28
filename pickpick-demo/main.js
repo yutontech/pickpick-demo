@@ -8,7 +8,7 @@ const route=()=>{const r=location.hash.slice(1)||'start';return V[r]?r:'start'};
 const isA=()=>route().startsWith('admin');
 let last;
 function draw(){const r=route(),a=isA(),y=scrollY,keep={};document.querySelectorAll('#app .scroll').forEach((e,i)=>keep[i]=e.scrollLeft);
-  $('#app').innerHTML=`<div class="demo"><span>提案示意・宇桐科技製作・資料為範例</span><div>${r==='start'?'':`<a href="#${a?'home':'admin'}">${a?'看客人前台':'看店家後台'}</a><a href="#start">${ic('swap',15)}切換身分</a>`}<button data-a="reset">${ic('redo',15)}重置</button></div></div>`+V[r]();
+  $('#app').innerHTML=`<div class="demo"><span>${TOUR?'自動導覽中・資料為範例':'提案示意・宇桐科技製作・資料為範例'}</span><div>${r==='start'?'':`<a href="#${a?'home':'admin'}">${a?'看客人前台':'看店家後台'}</a><a href="#start">${ic('swap',15)}切換身分</a>`}<button data-a="reset">${ic('redo',15)}重置</button></div></div>`+V[r]();
   if(last===r){scrollTo(0,y);document.querySelectorAll('#app .scroll').forEach((e,i)=>e.scrollLeft=keep[i]||0)}else scrollTo(0,0);last=r;
   document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent);
   document.body.classList.toggle('isadm',a)}
@@ -22,6 +22,7 @@ function moveDlg(o,d){d=d||(o.date>today()?o.date:today());const n=o.b-o.a,hs=HO
 const cancelIt=(o,why)=>{const paid=o.status==='paid';o.status='cancelled';if(paid)o.refund='待退款';close();done2(why||(paid?'已取消，等待店家退款':'已取消預約'))};
 
 const A={
+  tour(){tourStart()},
   role(v){const[r,m]=v.split('|');if(m)S.me=m;save();location.hash=r},
   menu(){$('.adm').classList.toggle('open')},
   reset(){seed();Object.assign(U,{a:null,b:null,space:'court',date:today(),from:null,tab:'up'});close();done2('Demo 資料已重置')},
@@ -34,9 +35,14 @@ const A={
   clear(){U.a=U.b=null;draw()},
   ppl(v){U.people=Math.min(sp(U.space).max,Math.max(1,U.people+ +v));draw()},
   kind(v){U.kind=v;draw()},tab(v){U.tab=v;draw()},
-  price(){const s=sp(U.space);open(`${dlgHead(s.name+'價目')}<table><thead><tr><th>時段</th><th>平日</th><th>假日</th></tr></thead><tbody>${s.wd.map((b,i)=>`<tr><td>${span(b[0],b[1])}</td><td>${money(b[2])}</td><td>${money(s.we[i][2])}</td></tr>`).join('')}</tbody></table><p class="mut">每小時價格。國定假日以假日價計算。</p>`)},
+  price(){const s=sp(U.space);open(`${dlgHead(s.name+'價目')}<table><thead><tr><th>時段</th><th>平日</th><th>假日</th></tr></thead><tbody>${s.wd.map((b,i)=>`<tr><td>${span(b[0],b[1])}</td><td>${money(b[2])}</td><td>${money(s.we[i][2])}</td></tr>`).join('')}</tbody></table><p class="mut">每小時價格，02:00–06:00 不營業。</p><h3 class="ph3">計費與使用規則</h3><ul class="prule">${[
+ ['假日價','週六、週日與國定假日'+(S.set.holidays.length?`（${S.set.holidays.map(md).join('、')}）`:'')+'都用假日價計算。'],
+ ...(s.id==='court'?[['人數上限','租 2 小時含 8 人、3 小時以上含 12 人，超過每人加收 $150。'],['固定時段','每週固定時段可申請季繳（連續 9 或 12 週），單價同上，請洽官方 LINE @pickpick。']]:[['人數上限','發球機區每次最多 2 人。']]),
+ ['取消與改期',`使用前 ${S.set.cancelH} 小時以前可以線上取消或改期；${S.set.cancelH} 小時內取消不退款。`],
+ ['逾時','結束後 10 分鐘內離場，超過視同續租 1 小時。']].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>`)},
   checkout(){need(()=>{const q=quote(U.space,U.date,U.a,U.b,U.people);open(payForm('pay','',q.amount,`<p class="when">${sp(U.space).name}，${U.people} 人<b>${fd(U.date)} ${span(U.a,U.b)}</b>${esc(me().name)}　${esc(me().phone)}</p>`))})},
-  reg(v){need(()=>{const e=ev(v);if(regs(e).some(o=>o.mid===S.me)){close();return toast('你已經報名這個活動')}open(payForm('reg',v,e.price,`<p class="when">${esc(e.title)}<b>${sess(e)} ${span(e.sessions[0].a,e.sessions[0].b)}</b>${esc(me().name)}　${esc(me().phone)}</p>`))})},
+  reg(v){need(()=>{const e=ev(v);if(regs(e).some(o=>o.mid===S.me)){close();return toast('你已經報名這個活動')}const l=left(e);open(payForm('reg',v,e.price,`<p class="when">${esc(e.title)}<b>${sess(e)} ${span(e.sessions[0].a,e.sessions[0].b)}</b>${esc(me().name)}　${esc(me().phone)}</p>`,`<div class="row"><span><b>報名人數</b><small class="mut" style="display:block">含你自己，剩 ${l} 個名額・每人 ${money(e.price)}</small></span><span class="step"><button type="button" data-a="rn" data-v="-1" aria-label="減少人數">−</button><b id="rnv">1</b><button type="button" data-a="rn" data-v="1" aria-label="增加人數">＋</button></span></div><input type="hidden" name="n" id="rn" value="1" data-max="${l}" data-price="${e.price}"><label id="gwrap" hidden>同行者姓名（選填，一行一位）<textarea name="guests" id="rg" rows="2" maxlength="200" placeholder="例如：王小明"></textarea></label>`))})},
+  rn(v){const i=$('#rn'),n=Math.min(+i.dataset.max,Math.max(1,+i.value+ +v));if(+i.value+ +v>+i.dataset.max)toast(`只剩 ${i.dataset.max} 個名額`);i.value=n;$('#rnv').textContent=n;$('#gwrap').hidden=n<2;$('#paybtn').textContent='模擬付款 '+money(n*i.dataset.price)},
   wait(v){need(()=>{close();if(S.wait.some(x=>x.e===v&&x.mid===S.me)||regs(ev(v)).some(o=>o.mid===S.me))return toast('你已經在名單裡了');S.wait.push({e:v,mid:S.me,t:Date.now()});done2('已加入候補')})},
   unwait(v){S.wait=S.wait.filter(x=>!(x.e===v&&x.mid===S.me));done2('已取消候補')},
   login(){S.me='M1';logged()},logout(){S.me=null;done2('已登出')},
@@ -59,7 +65,7 @@ const A={
   evgo(v){W.ev=v;if(route()==='admin-events')draw();else location.hash='admin-events'},
   evedit:evDlg,tags:tagDlg,
   kdel(v){const k=tl()[v],n=tn(k.name),t=TG[W.tg].t;if(!n){tl().splice(v,1);return kset(`已刪除「${k.name}」`)}open(`${dlgHead('刪除「'+esc(k.name)+'」')}<p>有 ${n} 個活動使用這個${t}，刪除前要先換成別的${t}。</p><form class="form" data-f="kmove" data-v="${v}"><label>改成<select name="to" id="kto">${tl().filter(x=>x!==k).map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></label><div class="act"><button class="btn">更換並刪除</button><button type="button" class="btn ghost" data-a="tags">返回</button></div></form>`)},
-  evcancel(v){const e=ev(v);ask('取消這個活動？',`${esc(e.title)} 有 ${regs(e).length} 人報名，已付款的會列入待退款，場地時段會釋出。`,'evcok',v,'確定取消')},
+  evcancel(v){const e=ev(v);ask('取消這個活動？',`${esc(e.title)} 有 ${seats(e)} 人報名，已付款的會列入待退款，場地時段會釋出。`,'evcok',v,'確定取消')},
   evcok(v){const e=ev(v);regs(e).forEach(o=>{if(o.status==='paid')o.refund='待退款';o.status='cancelled'});e.status='cancelled';S.wait=S.wait.filter(x=>x.e!==v);close();done2('活動已取消')},
   promote(v){const[e,m]=v.split('|'),x=ev(e),b=mem(m),s=x.sessions[0];if(!left(x))return;W.ev=e;S.wait=S.wait.filter(q=>!(q.e===e&&q.mid===m));S.orders.push({id:'PP'+(++S.seq),type:'event',event:e,space:x.space,date:s.date,a:s.a,b:s.b,people:1,base:x.price,extra:0,amount:x.price,pay:'轉帳',status:'pending',last5:'',mid:m,name:b.name,phone:b.phone,made:Date.now()});done2(`${b.name} 已遞補，等待付款`)},
   mst(v){W.mst=v;draw()},mview:mviewDlg,medit:meditDlg,
@@ -72,13 +78,13 @@ const F={
   kadd(d){const n=d.name.trim(),b=kbad(n,-1);if(b)return toast(b);tl().push({name:n,color:d.color});kset(`已新增「${n}」`)},
   kmove(d,v){const k=tl()[v],f=W.tg;S.events.forEach(e=>{if(e[f]===k.name)e[f]=d.to});tl().splice(v,1);kset(`已刪除「${k.name}」，活動改為「${d.to}」`)},
   pay(d){if(!free(U.space,U.date,U.a,U.b)||at(U.date,U.a)<=Date.now()){close();return toast('這個時段剛被訂走了，請重新選擇')}const o=newOrder({type:'space',space:U.space,date:U.date,a:U.a,b:U.b,people:U.people,...quote(U.space,U.date,U.a,U.b,U.people),pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid'});Object.assign(me(),{pay:d.pay,inv:d.inv});U.a=U.b=null;U.tab='up';save();draw();done(o)},
-  reg(d,v){const e=ev(v),s=e.sessions[0];if(!left(e)){close();return toast('名額剛好滿了，可以改為候補')}const o=newOrder({type:'event',event:v,space:e.space,date:s.date,a:s.a,b:s.b,people:1,base:e.price,amount:e.price,pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid'});Object.assign(me(),{pay:d.pay,inv:d.inv});U.tab='up';save();draw();done(o)},
+  reg(d,v){const e=ev(v),s=e.sessions[0],n=Math.max(1,+d.n||1),g=(d.guests||'').split(/[\n,，、]+/).map(x=>x.trim()).filter(Boolean).slice(0,n-1);if(left(e)<n){close();return toast(left(e)?`名額只剩 ${left(e)} 個，請減少人數`:'名額剛好滿了，可以改為候補')}const o=newOrder({type:'event',event:v,space:e.space,date:s.date,a:s.a,b:s.b,people:n,guests:g,base:e.price,amount:e.price*n,pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid'});Object.assign(me(),{pay:d.pay,inv:d.inv});U.tab='up';save();draw();done(o)},
   join(d){if(tel(d.phone).length<9)return toast('請輸入完整的手機號碼');if(dupTel(d.phone))return toast('這支手機已經是會員，請直接登入');const id='M'+(S.members.length+1);S.members.push({id,name:d.name.trim(),phone:d.phone.trim(),email:d.email,level:'2.0',note:'',joined:today()});S.me=id;logged()},
   profile(d){if(tel(d.phone).length<9)return toast('請輸入完整的手機號碼');if(dupTel(d.phone,S.me))return toast('這支手機已經是其他會員');Object.assign(me(),d);syncM(me());done2('已儲存')},
   last5(d,v){ord(v).last5=d.n;close();done2('已通知店家')},
   anew(d,v,f){const a=+d.a,b=+d.b,n=+d.people,w=+d.weeks;if(b<=a)return err(f,'結束時間要晚於開始時間。');if(d.space==='machine'&&n>2)return err(f,'發球機區最多 2 人。');const ds=Array.from({length:w},(_,i)=>addD(d.date,7*i)),bad=ds.filter(x=>!free(d.space,x,a,b));if(bad.length)return err(f,`這些日期的時段已有安排或不在營業時間：${bad.map(md).join('、')}`);const m=mem(d.mid);ds.forEach(x=>S.orders.push({id:'PP'+(++S.seq),type:'space',space:d.space,date:x,a,b,people:n,...quote(d.space,x,a,b,n),pay:d.pay,status:d.pay==='轉帳'?'pending':'paid',last5:'',mid:m.id,name:m.name,phone:m.phone,made:Date.now()}));close();done2(w>1?`已建立 ${w} 週預約`:'預約已建立')},
   block(d,v,f){const a=+d.a,b=+d.b;if(b<=a)return err(f,'結束時間要晚於開始時間。');const m=busy(d.space,d.date);for(let h=a;h<b;h++)if(m[h])return err(f,`${hh(h)} 已有「${label(m[h])}」，請先改期或取消。`);S.blocks.push({id:'B'+(++S.seq),space:d.space,date:d.date,a,b,why:d.why});close();done2('時段已關閉')},
-  event(d,v,f){const o={title:d.title.trim(),kind:d.kind,level:d.level,coach:d.coach.trim(),cap:+d.cap,price:+d.price,desc:d.desc};if(v){const e=ev(v);if(o.cap<regs(e).length)return err(f,`已有 ${regs(e).length} 人報名，名額不能更少。`);Object.assign(e,o);W.ev=v}else{const a=+d.a,b=+d.b;if(b<=a)return err(f,'結束時間要晚於開始時間。');const ss=Array.from({length:+d.n},(_,i)=>({date:addD(d.date,7*i),a,b})),bad=ss.filter(s=>!free('court',s.date,a,b));if(bad.length)return err(f,`球場在這些日期已有安排：${bad.map(s=>md(s.date)).join('、')}`);const id='E'+(++S.seq);S.events.push({id,space:'court',status:'open',...o,sessions:ss});W.ev=id}close();done2('課程活動已儲存，前台同步更新')},
+  event(d,v,f){const o={title:d.title.trim(),kind:d.kind,level:d.level,coach:d.coach.trim(),cap:+d.cap,price:+d.price,desc:d.desc};if(v){const e=ev(v);if(o.cap<seats(e))return err(f,`已有 ${seats(e)} 人報名，名額不能更少。`);Object.assign(e,o);W.ev=v}else{const a=+d.a,b=+d.b;if(b<=a)return err(f,'結束時間要晚於開始時間。');const ss=Array.from({length:+d.n},(_,i)=>({date:addD(d.date,7*i),a,b})),bad=ss.filter(s=>!free('court',s.date,a,b));if(bad.length)return err(f,`球場在這些日期已有安排：${bad.map(s=>md(s.date)).join('、')}`);const id='E'+(++S.seq);S.events.push({id,space:'court',status:'open',...o,sessions:ss});W.ev=id}close();done2('課程活動已儲存，前台同步更新')},
   price(d,v){const s=sp(v);s.open=!!d.open;for(const k of['wd','we'])s[k].forEach((b,i)=>b[2]=+d[k+i]);done2(s.name+'已更新，前台同步生效')},
   set(d){const hs=d.holidays.split(/[,，、\s]+/).filter(Boolean);if(hs.some(h=>!/^\d{4}-\d{2}-\d{2}$/.test(h)||iso(toD(h))!==h))return toast('國定假日請用 2027-01-01 這種格式');Object.assign(S.set,{notice:d.notice.trim(),cancelH:+d.cancelH,ahead:+d.ahead,holidays:hs});done2('設定已儲存')},
   member(d,v,f){const x={name:d.name.trim(),phone:d.phone.trim(),email:d.email,level:d.level,note:d.note.trim()};if(!x.name)return err(f,'請輸入姓名。');if(tel(x.phone).length<9)return err(f,'請輸入完整的手機號碼。');if(dupTel(x.phone,v))return err(f,'這支手機已經是會員。');let id=v;if(v){Object.assign(mem(v),x);syncM(mem(v))}else{id='M'+(S.members.length+1);S.members.push({id,joined:today(),...x})}save();draw();mviewDlg(id);toast(v?'會員資料已更新':'會員已新增')}
@@ -89,5 +95,5 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c==='kname'
 document.addEventListener('input',e=>{const i=e.target.dataset.i;if(i){if(i==='oq'){W.q=e.target.value;$('#olist').innerHTML=olist()}else{W.mq=e.target.value;$('#mlist').innerHTML=mlist()}document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent)}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 dlg.addEventListener('cancel',()=>after=null);
-addEventListener('hashchange',()=>{close();draw()});
+addEventListener('hashchange',()=>{if(TOUR)return;close();draw()});
 load();U.date=new Date().getHours()>=22?addD(today(),1):today();W.week=monday(today());draw();
