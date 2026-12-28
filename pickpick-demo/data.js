@@ -1,6 +1,6 @@
 /* 共用：工具、範例資料、計價與時段邏輯 */
 'use strict';
-const KEY='pickpick-demo-v4';
+const KEY='pickpick-demo-v5';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -68,7 +68,7 @@ function seed(){
       {id:'machine',name:'發球機練習區',short:'發球機',img:'machine.jpg',open:true,desc:'1/4 面場地配專業發球機，丁克、截擊、吊高、定點都能自己練。',gear:['專業發球機','冷氣與風扇','獨立廁所','桌 1 張、椅 4 張'],
        wd:[[0,2,350],[6,18,350],[18,24,450]],we:[[0,2,350],[6,18,450],[18,24,450]],max:2}],
     members:[],orders:[],events:[],blocks:[],wait:[]};
-  ['林小晴','陳柏宇','張雅雯','黃志豪','吳佩珊','劉冠廷','蔡宜君','許家銘','鄭心怡','謝承翰','郭子瑜','洪偉哲','周品妍','高子翔'].forEach((n,i)=>S.members.push({id:'M'+(i+1),name:n,phone:'0900-000-'+p2(i+1).padStart(3,'1'),email:`member${i+1}@example.com`,joined:joinOf(i),...(i&&i<9?{line:{uid:'U'+i,name:n,friend:i%4!==3}}:{}),level:['2.0','2.5','3.0','3.5'][i%4],note:i===3?'固定週四晚上，常用轉帳':'' }));
+  ['林小晴','陳柏宇','張雅雯','黃志豪','吳佩珊','劉冠廷','蔡宜君','許家銘','鄭心怡','謝承翰','郭子瑜','洪偉哲','周品妍','高子翔'].forEach((n,i)=>S.members.push({id:'M'+(i+1),name:n,phone:'0900-000-'+p2(i+1).padStart(3,'1'),email:`member${i+1}@example.com`,joined:joinOf(i),...(i<9?{line:{uid:i?'U'+i:'demo',name:n,friend:i%4!==3}}:{}),level:['2.0','2.5','3.0','3.5'][i%4],note:i===3?'固定週四晚上，常用轉帳':'' }));
   const next=w=>{let d=addD(T,2);while(dow(d)!==w)d=addD(d,1);return d};
   const ser=(d,n,a,b)=>Array.from({length:n},(_,i)=>({date:addD(d,7*i),a,b}));
   S.events=[
