@@ -1,6 +1,6 @@
 /* 共用：工具、範例資料、計價與時段邏輯 */
 'use strict';
-const KEY='pickpick-demo-v1';
+const KEY='pickpick-demo-v3';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -47,7 +47,7 @@ Object.assign(I,{cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="
 let S;
 
 const COLORS=[['ok','綠色'],['pink','粉紅'],['blue','藍色'],['warn','黃色'],['purple','紫色'],['off','灰色']];
-const KINDS=()=>[{name:'課程',color:'ok'},{name:'Open Play',color:'pink'},{name:'活動',color:'blue'}];
+const KINDS=()=>[{name:'課程',color:'ok'},{name:'Open Play',color:'pink'},{name:'包場活動',color:'blue'}];
 const LEVELS=()=>['新手','中階','不限'].map(name=>({name,color:'off'}));
 const tchip=(l,n)=>`<span class="chip ${l.find(k=>k.name===n)?.color||'off'}">${esc(n)}</span>`;
 const kchip=n=>tchip(S.kinds,n),lchip=n=>tchip(S.levels,n);
@@ -77,7 +77,7 @@ function seed(){
     {id:'E3',kind:'課程',title:'基礎球技提升班・週三午班',coach:'阿哲教練',level:'新手',cap:8,price:3600,sessions:ser(next(3),3,13,16),desc:'三堂課從握拍、發球到丁克，平日下午小班教學。'},
     {id:'E4',kind:'課程',title:'進階實戰訓練營',coach:'Mia 教練',level:'中階',cap:8,price:5600,sessions:ser(next(6),4,9,12),desc:'四堂實戰課，練第三拍、網前攻防與雙打站位。'},
     {id:'E5',kind:'Open Play',title:'週五夜場 3.0 以上',coach:'',level:'中階',cap:12,price:350,sessions:[{date:next(5),a:20,b:22}],desc:'節奏較快的輪轉場，建議程度 3.0 以上。'},
-    {id:'E6',kind:'活動',title:'親子匹克球體驗',coach:'小安教練',level:'不限',cap:12,price:450,sessions:[{date:next(0),a:14,b:16}],desc:'一大一小為一組，教練帶遊戲認識匹克球。'},
+    {id:'E6',kind:'包場活動',title:'企業包場・團隊匹克球日',coach:'小安教練',level:'不限',cap:12,price:450,sessions:[{date:next(0),a:14,b:16}],desc:'公司或社團包下整面球場，教練帶暖身、基礎教學與小組對抗賽。'},
     {id:'E7',kind:'課程',title:'基礎球技提升班・上一期',coach:'小安教練',level:'新手',cap:8,price:3600,sessions:ser(addD(T,-20),3,9,12),desc:'三堂課從握拍、發球到丁克。'},
     {id:'E8',kind:'Open Play',title:'新手揪團 2.0–2.5（上週）',coach:'',level:'新手',cap:8,price:300,sessions:[{date:addD(T,-5),a:18,b:20}],desc:'現場輪轉配對。'}]
     .map(e=>({space:'court',status:'open',...e}));
@@ -87,8 +87,8 @@ function seed(){
   O(0,'court',addD(T,-6),19,21,{people:8});O(0,'machine',addD(T,-11),15,16,{people:2});
   O(3,'court',addD(T,2),20,22,{pay:'轉帳',status:'pending',last5:'20417'});O(5,'machine',addD(T,3),18,20,{pay:'轉帳',status:'pending',last5:'88032'});
   O(6,'court',addD(T,5),14,16,{status:'cancelled',refund:'待退款'});
-  const reg=(e,ms)=>ms.forEach(i=>{const ev=S.events.find(q=>q.id===e),m=S.members[i];S.orders.push({id:'PP'+(++S.seq),type:'event',event:e,space:ev.space,date:ev.sessions[0].date,a:ev.sessions[0].a,b:ev.sessions[0].b,people:1,base:ev.price,extra:0,amount:ev.price,pay:'信用卡',status:'paid',mid:m.id,name:m.name,phone:m.phone,made:Math.min(now,at(ev.sessions[0].date,9))-(2+i)*86400e3})});
-  reg('E1',[1,2,4,5,7,8]);reg('E2',[1,2,3,4,5,6,7,8]);reg('E3',[2,9,10]);reg('E4',[0,3,7,11]);reg('E5',[3,5,7,9,11]);reg('E6',[4,8]);reg('E7',[1,3,5,6,8,9,11]);reg('E8',[2,4,6,7,9,10]);
+  const reg=(e,ms)=>ms.forEach(x=>{const[i,n,g]=Array.isArray(x)?x:[x,1,[]],ev=S.events.find(q=>q.id===e),m=S.members[i];S.orders.push({id:'PP'+(++S.seq),type:'event',event:e,space:ev.space,date:ev.sessions[0].date,a:ev.sessions[0].a,b:ev.sessions[0].b,people:n,guests:g,base:ev.price,extra:0,amount:ev.price*n,pay:'信用卡',status:'paid',mid:m.id,name:m.name,phone:m.phone,made:Math.min(now,at(ev.sessions[0].date,9))-(2+i)*86400e3})});
+  reg('E1',[1,2,[4,2,['張小美']],5,7]);reg('E2',[1,2,3,4,5,6,7,8]);reg('E3',[2,9,10]);reg('E4',[0,3,7,11]);reg('E5',[3,5,7,9,11]);reg('E6',[[4,6,['同事 A','同事 B','同事 C','同事 D','同事 E']],8]);reg('E7',[1,3,5,6,8,9,11]);reg('E8',[2,4,6,7,9,10]);
   S.wait=[{e:'E2',mid:'M10',t:now-86400e3},{e:'E2',mid:'M1',t:now-40e6}];
   S.blocks=[{id:'B1',space:'machine',date:addD(T,2),a:9,b:11,why:'發球機保養'}];
   for(let d=-27;d<=14;d++)for(const sp of S.spaces){const day=addD(T,d),hol=isHol(day);let h=6;
@@ -111,7 +111,8 @@ function busy(s,d,skip){const m={};const put=(a,b,v)=>{for(let h=a;h<b;h++)m[h]=
   for(const b of S.blocks)if(b.space===s&&b.date===d)put(b.a,b.b,{k:'block',bk:b,a:b.a,b:b.b});return m}
 const free=(s,d,a,b,skip)=>{const m=busy(s,d,skip);for(let h=a;h<b;h++)if(m[h]||priceAt(s,d,h)==null)return false;return true};
 const regs=e=>S.orders.filter(o=>o.event===e.id&&o.status!=='cancelled');
-const left=e=>Math.max(0,e.cap-regs(e).length);
+const seats=e=>regs(e).reduce((n,o)=>n+(o.people||1),0);
+const left=e=>Math.max(0,e.cap-seats(e));
 const evOver=e=>at(e.sessions[0].date,e.sessions[0].a)<Date.now();
 const canCancel=o=>at(o.date,o.a)-Date.now()>=S.set.cancelH*3600e3;
 const isPast=o=>{const e=o.type==='event'&&ev(o.event);const l=e?e.sessions[e.sessions.length-1]:o;return at(l.date,l.b)<Date.now()};
