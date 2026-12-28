@@ -23,13 +23,13 @@ const cancelIt=(o,why)=>{const paid=o.status==='paid';o.status='cancelled';if(pa
 
 let lineFriend=true;
 const A={
-  line(){const ex=S.members.find(x=>x.line?.uid==='demo');open(`${dlgHead('LINE 授權')}<div class="lauth"><p class="demo-note">示範畫面：正式版會跳到 LINE 的授權頁，在 LINE 裡打開則會自動略過這一步。</p><div class="lapp"><img src="logo.png" alt=""><div><b>PickPick 預約系統</b><small>想取得你的 LINE 資料</small></div></div><ul class="lperm"><li>顯示名稱與大頭貼</li><li>LINE 使用者 ID（用來辨識你的會員帳號）</li></ul><label class="chk"><input type="checkbox" id="lf" checked><span>加入 PickPick 官方帳號好友，接收預約成功、開打前提醒等通知</span></label><div class="act"><button class="btn big lineb" data-a="lineok">同意並登入</button></div><p class="mut">${ex?`這個 LINE 帳號已經綁定會員「${esc(ex.name)}」，會直接登入。`:'第一次用 LINE 登入，下一步會請你補填手機。'}</p></div>`)},
+  line(){const ex=S.members.find(x=>x.line?.uid==='demo');if(!me()&&ex){S.me=ex.id;toast('已用 LINE 登入');return logged()}open(`${dlgHead('LINE 授權')}<div class="lauth"><p class="demo-note">示範畫面：正式版會跳到 LINE 的授權頁，在 LINE 裡打開則會自動略過這一步。</p><div class="lapp"><img src="logo.png" alt=""><div><b>PickPick 預約系統</b><small>想取得你的 LINE 資料</small></div></div><ul class="lperm"><li>顯示名稱與大頭貼</li><li>LINE 使用者 ID（用來辨識你的會員帳號）</li></ul><label class="chk"><input type="checkbox" id="lf" checked><span>加入 PickPick 官方帳號好友，接收預約成功、開打前提醒等通知</span></label><div class="act"><button class="btn big lineb" data-a="lineok">同意並登入</button></div><p class="mut">${ex?`這個 LINE 帳號已經綁定會員「${esc(ex.name)}」，會直接登入。`:'第一次用 LINE 登入，下一步會請你補填手機。'}</p></div>`)},
   lineok(){lineFriend=!!$('#lf')?.checked;const ex=S.members.find(x=>x.line?.uid==='demo'),cur=me();
     if(ex){ex.line.friend=lineFriend;S.me=ex.id;toast('已用 LINE 登入');return logged()}
     if(cur){cur.line={uid:'demo',name:cur.name,friend:lineFriend};save();draw();close();return toast('已綁定 LINE')}
     open(`${dlgHead('補填手機')}<p>嗨，<b>陳怡安</b>（LINE 名稱）！LINE 不提供手機號碼，第一次登入請補填，之後用 LINE 登入就不用再填。</p><form class="form" data-f="lineph"><label>姓名<input name="name" id="ln" required maxlength="20" value="陳怡安"></label><label>手機<input name="phone" id="lp" required inputmode="tel" placeholder="0900-000-000"></label><p class="mut">手機如果已經是會員，會自動綁定原本的會員資料。</p><button class="btn big">完成登入</button></form>`)},
   tour(){tourStart()},
-  role(v){const[r,m]=v.split('|');if(m)S.me=m;save();location.hash=r},
+  role(v){const[r,m]=v.split('|');S.me=m||null;save();location.hash=r},
   menu(){$('.adm').classList.toggle('open')},
   reset(){seed();Object.assign(U,{a:null,b:null,space:'court',date:today(),from:null,tab:'up'});close();done2('Demo 資料已重置')},
   close,
