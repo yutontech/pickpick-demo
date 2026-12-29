@@ -15,10 +15,10 @@ function tourSel() { const h = tourPick(); U.a = h; U.b = h + 2; }
 const tourEv = () => evs().find(e => left(e) >= 2 && !regs(e).some(o => o.mid === 'M1')) || evs().find(e => left(e) >= 2);
 
 const TOUR_STEPS = [
-  { h: 'start', who: '開始', t: '一套系統，三種角色', d: '客人線上看空檔、訂場地、報名課程；會員管理自己的預約；店家在後台處理訂單、課程、會員與價格。', spot: '.lr>div', hv: '.role' },
-  { say: '以客人身分進入', via: '.role', h: 'home', who: '客人', t: '首頁就能訂場', d: '首頁直接放場地預約與近期課程，客人不用找，一進來就能選時段。', spot: '.hero', hv: '.ht .btn' },
-  { say: '前往場地預約', via: '.top nav a[href="#book"]', h: 'book', who: '客人', t: '選場地、選日期', d: '一次看 7 天，每天還剩幾個時段一目了然，已過的時段自動隱藏；也可以打開月曆看整個月。', after: () => { tourPick(); U.a = U.b = null; draw(); }, spot: '.booker>div', hv: '.day' },
-  { h: 'book', who: '客人', t: '連續時段一次選', d: '點開始時段、再點下一格就能連續預約，右側自動算出場地費；超過人數上限會自動加收。', after: () => { tourPick(); U.a = U.b = null; draw(); },
+  { h: 'start', who: '開始', t: '一套系統，三種角色', d: '訪客不用登入就能看空檔和價格；會員用 LINE 登入後訂場地、報名課程、管理自己的預約；店家在後台處理訂單、課程、會員與價格。', spot: '.lr>div', hv: '.role' },
+  { say: '以客人身分進入', via: '.role', h: 'home', who: '訪客', t: '首頁就能訂場', d: '首頁直接放場地預約與近期課程，客人不用找，一進來就能選時段。', spot: '.hero', hv: '.ht .btn' },
+  { say: '前往場地預約', via: '.top nav a[href="#book"]', h: 'book', who: '訪客', t: '選場地、選日期', d: '一次看 7 天，每天還剩幾個時段一目了然，已過的時段自動隱藏；也可以打開月曆看整個月。', after: () => { tourPick(); U.a = U.b = null; draw(); }, spot: '.booker>div', hv: '.day' },
+  { h: 'book', who: '訪客', t: '連續時段一次選', d: '點開始時段、再點下一格就能連續預約，右側自動算出場地費；超過人數上限會自動加收。', after: () => { tourPick(); U.a = U.b = null; draw(); },
     act: async () => { const h = tourPick(); curSay(`選 ${hh(h)}–${hh(h + 2)}`); for (const x of [h, h + 1]) { if (!tourOn(3)) return; await curClick($(`.slot[data-v="${x}"]`)); if (!tourOn(3)) return; A.slot(String(x)); } curSay(''); }, spot: '.sumbox' },
   { say: '前往結帳', via: '[data-a=checkout]', h: 'book', who: '會員', t: '會員登入後免填資料', d: '已登入的會員自動帶入姓名和電話，並記住上次的付款方式與發票；有優惠碼的話，輸入後金額馬上重算。選銀行轉帳的話，回報末五碼後由店家確認。', after: () => { tourSel(); S.me = 'M1'; save(); draw(); A.checkout(); },
     act: async () => { const r = $('dialog input[value=轉帳]'); if (!r) return; curSay('選擇銀行轉帳'); await curClick(r.closest('label')); if (tourOn(4)) r.checked = true; curSay(''); } },
@@ -30,8 +30,8 @@ const TOUR_STEPS = [
   { say: '前往課程活動', via: '.top nav a[href="#events"]', h: 'events', who: '會員', t: '課程與揪團', d: '依類型篩選課程、Open Play 和包場活動，看得到剩餘名額；額滿可以加入候補。', after: () => { S.me = 'M1'; U.kind = '全部'; draw(); }, spot: '.evs', hv: '.ev' },
   { say: '報名這堂課', via: () => $(`[data-a=reg][data-v="${tourEv()?.id}"]`), h: 'events', who: '會員', t: '一次多人報名', d: '可以一次幫朋友一起報名：選人數、填同行者姓名，金額自動乘上人數，名額依人數扣。', after: () => { S.me = 'M1'; draw(); const e = tourEv(); if (e) A.reg(e.id); },
     act: async () => { const p = $('[data-a=rn][data-v="1"]'); if (!p) return; curSay('報名 2 人'); await curClick(p); if (!tourOn(9)) return; A.rn('1'); const g = $('#rg'); if (g) { await curTo(g); if (tourOn(9)) g.value = '王小明'; } curSay(''); } },
-  { say: '切換到店家後台', via: '.demo a[href="#admin"]', h: 'admin', who: '店家', t: '今日總覽', d: '今天的營收、預約、使用率和待處理事項。客人剛剛用轉帳訂的場地，出現在「待確認轉帳」。', spot: '.kpi', hv: '.tasks li' },
-  { h: 'admin', who: '店家', t: '確認轉帳入帳', d: '對完末五碼按「確認入帳」，客人的預約就成立，會員中心同步更新。', spot: '.adm .cols',
+  { say: '切換到店家後台', via: '.demo a[href="#admin"]', h: 'admin', who: '店家', t: '今日總覽', d: '今天的營收、預約、使用率和待處理事項。會員剛剛用轉帳訂的場地，出現在「待確認轉帳」。', spot: '.kpi', hv: '.tasks li' },
+  { h: 'admin', who: '店家', t: '確認轉帳入帳', d: '對完末五碼按「確認入帳」，會員的預約就成立，會員中心同步更新。', spot: '.adm .cols',
     act: async () => { const id = TOUR.oid && ord(TOUR.oid)?.status === 'pending' ? TOUR.oid : S.orders.find(o => o.status === 'pending')?.id; const b = id && $(`[data-a=paid][data-v="${id}"]`); if (!b) return; curSay('確認入帳'); await curClick(b); if (tourOn(11)) A.paid(id); curSay(''); } },
   { say: '前往行事曆', via: '.side a[href="#admin-cal"]', h: 'admin-cal', who: '店家', t: '週行事曆', d: '場地預約、待確認轉帳、課程活動、關閉時段用顏色區分。點空白時段可以代客預約或關閉時段，也能一次建立 12 週季繳。', spot: '.cal', hv: '.cal .bk' },
   { say: '前往課程活動', via: '.side a[href="#admin-events"]', h: 'admin-events', who: '店家', t: '報名名單與候補', d: '每個活動的報名人數、同行者和候補名單一覽；有人取消時一鍵遞補。', after: () => { W.ev = 'E2'; draw(); }, spot: '.evadm details[open]', hv: '.evadm details[open] .tasks li' },
@@ -40,7 +40,7 @@ const TOUR_STEPS = [
   { say: '前往門禁與電控', via: '.side a[href="#admin-iot"]', h: 'admin-iot', who: '店家', t: '門禁與電控', d: '有預約才開門：進場碼只在預約時段有效。開始前自動開燈、開冷氣，結束後自動關閉；也能遠端開門、手動開關，每一次進場和開關都有紀錄。', spot: '.iotg', hv: '.iotg .irow' },
   { say: '前往報表', via: '.side a[href="#admin-reports"]', h: 'admin-reports', who: '店家', t: '營運報表', d: '近 28 天營收、場地與課程占比、各時段使用率，調整價格和排課都有依據。', spot: '.kpi', hv: '.kpi>div' },
   { say: '前往場地與價格', via: '.side a[href="#admin-settings"]', h: 'admin-settings', who: '店家', t: '價格與規則自己改', d: '平日、假日各時段的價格，取消時限、國定假日和前台公告都在這裡，儲存後前台立刻生效。', spot: '.adm .cols', hv: 'form[data-v=court] input[type=number]' },
-  { say: '回到角色選擇', h: 'start', who: '導覽結束', t: '三種角色，同一份資料', d: '客人訂的場地、報名的課程，店家後台立刻看到；店家改的價格、課程和標籤，前台立刻更新。導覽結束後資料會還原，可以選任一角色自己操作。', spot: '.lr>div', last: true }
+  { say: '回到角色選擇', h: 'start', who: '導覽結束', t: '三種角色，同一份資料', d: '會員訂的場地、報名的課程，店家後台立刻看到；店家改的價格、課程和標籤，前台立刻更新。導覽結束後資料會還原，可以選任一角色自己操作。', spot: '.lr>div', last: true }
 ];
 const tourOn = i => TOUR && TOUR.i === i;
 
@@ -75,7 +75,7 @@ function ringLoop() {
   let r = $('#tour-ring'); if (!TOUR) { r?.remove(); return; }
   if (!r) { r = document.createElement('div'); r.id = 'tour-ring'; document.body.appendChild(r); }
   const el = TOUR.spotEl;
-  if (el && el.isConnected && !dlg.open) { const b = el.getBoundingClientRect(), g = innerWidth < 600 ? 6 : 12, L = Math.max(4, b.left - g), R = Math.min(innerWidth - 4, b.right + g); r.style.cssText = `left:${L}px;top:${b.top - g}px;width:${R - L}px;height:${b.height + g * 2}px`; r.classList.add('on'); } else r.classList.remove('on');
+  if (el && el.isConnected && !dlg.open) { const b = el.getBoundingClientRect(), g = innerWidth < 600 ? 12 : 24, L = Math.max(4, b.left - g), R = Math.min(innerWidth - 4, b.right + g), T = Math.max(4, b.top - g); r.style.cssText = `left:${L}px;top:${T}px;width:${R - L}px;height:${b.bottom + g - T}px`; r.classList.add('on'); } else r.classList.remove('on');
   requestAnimationFrame(ringLoop);
 }
 async function tourAdvance(to) {
