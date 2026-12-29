@@ -1,6 +1,6 @@
 /* 共用：工具、範例資料、計價與時段邏輯 */
 'use strict';
-const KEY='pickpick-demo-v5';
+const KEY='pickpick-demo-v9';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -43,7 +43,7 @@ const I = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>'
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-Object.assign(I,{chat:'<path d="M12 4c-4.970 0-9 3.130-9 7 0 2.400 1.560 4.520 3.940 5.780L6 20l3.700-2.300c.750.140 1.520.200 2.300.200 4.970 0 9-3.130 9-7s-4.030-7-9-7z"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>'});
+Object.assign(I,{door:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M15 12h.01M3 21h18"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',plus:'<path d="M12 5v14M5 12h14"/>',tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',chat:'<path d="M12 4c-4.970 0-9 3.130-9 7 0 2.400 1.560 4.520 3.940 5.780L6 20l3.700-2.300c.750.140 1.520.200 2.300.200 4.970 0 9-3.130 9-7s-4.030-7-9-7z"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>'});
 let S;
 
 const COLORS=[['ok','綠色'],['pink','粉紅'],['blue','藍色'],['warn','黃色'],['purple','紫色'],['off','灰色']];
@@ -57,11 +57,41 @@ const joinOf=i=>addD(today(),-[210,188,171,160,133,120,108,96,81,67,54,42,12,5][
 const tel=s=>String(s).replace(/\D/g,'');
 const dupTel=(p,id)=>S.members.some(m=>m.id!==id&&tel(m.phone)===tel(p));
 const syncM=m=>S.orders.forEach(o=>{if(o.mid===m.id){o.name=m.name;o.phone=m.phone}});
+/* 電子發票（模擬）：收款時開立；改期補差額另開、退差額開折讓；退款時同一期作廢、跨期折讓 */
+const invPer=t=>{const d=new Date(t);return d.getFullYear()*10+(d.getMonth()>>1)};
+const invNo=()=>'PK-'+String(20481000+(++S.invSeq));
+const invNet=(o,no)=>(o.invs||[]).reduce((n,x)=>x.no!==no?n:x.k==='allow'?n-x.amt:x.k==='void'?0:n+x.amt,0);
+function issueInv(o,t){o.invs=o.invs||[];if(o.invs.length)return;o.invs.push({k:'issue',no:invNo(),amt:o.amount,t:t||Date.now()})}
+function invDiff(o,df){if(!o.invs?.length||!df)return;if(df>0)o.invs.push({k:'extra',no:invNo(),amt:df,t:Date.now()});else{let r=-df;for(const x of o.invs.filter(x=>x.k!=='allow'&&x.k!=='void')){const n=invNet(o,x.no),a=Math.min(n,r);if(a>0){o.invs.push({k:'allow',no:x.no,amt:a,t:Date.now()});r-=a}if(!r)break}}}
+function invRefund(o,amt){const tot=(o.invs||[]).filter(x=>x.k!=='allow'&&x.k!=='void').reduce((n,x)=>n+Math.max(0,invNet(o,x.no)),0);if(amt!=null&&amt<tot){invDiff(o,-amt);return}for(const x of (o.invs||[]).filter(x=>x.k!=='allow'&&x.k!=='void')){const n=invNet(o,x.no);if(n<=0)continue;const same=invPer(x.t)===invPer(Date.now())&&!o.invs.some(y=>y.no===x.no&&y.k==='allow');o.invs.push(same?{k:'void',no:x.no,amt:x.amt,t:Date.now()}:{k:'allow',no:x.no,amt:n,t:Date.now()})}}
+/* 優惠碼：scope 適用 all／space／event；kind amt 折抵金額、pct 打折 */
+const cpUsed=c=>c.seed+S.orders.filter(o=>o.cpn?.code===c.code&&o.status!=='cancelled').length;
+const cpState=c=>!c.on?['已停用','off']:c.until<today()?['已過期','off']:c.limit&&cpUsed(c)>=c.limit?['已用完','off']:['使用中','ok'];
+const cpText=c=>c.kind==='amt'?`折抵 ${money(c.val)}`:`打 ${(100-c.val)/10} 折`;
+const CPS={all:'全部',space:'場地預約',event:'課程活動'};
+function cpCheck(code,scope,amt,mid){const k=(code||'').trim().toUpperCase();if(!k)return{msg:''};const c=S.coupons.find(x=>x.code===k);if(!c)return{msg:'找不到這個優惠碼'};const st=cpState(c)[0];if(st!=='使用中')return{msg:'這個優惠碼'+st};
+  if(c.scope!=='all'&&c.scope!==scope)return{msg:`這個優惠碼只能用在${CPS[c.scope]}`};if(amt<c.min)return{msg:`消費滿 ${money(c.min)} 才能使用`};if(c.once&&mid&&S.orders.some(o=>o.mid===mid&&o.cpn?.code===k&&o.status!=='cancelled'))return{msg:'每位會員限用一次，你已經用過了'};
+  const off=Math.min(amt,c.kind==='amt'?c.val:Math.round(amt*c.val/100));return{c,off,msg:`已套用 ${k}，${c.kind==='pct'?cpText(c)+'，':''}折 ${money(off)}`}}
+const withCpn=(q,d,scope,mid)=>{const r=cpCheck(d.cpn,scope,q.amount,mid);return r.c?{...q,amount:q.amount-r.off,cpn:{code:r.c.code,off:r.off}}:q};
+const INVK={issue:'開立',extra:'補差額開立',ext:'加時開立',allow:'折讓',void:'作廢'};
+/* 門禁與電控（模擬）：QR／PIN 只在預約時段有效；開始前自動開燈和冷氣，結束後自動關閉 */
+const pinOf=o=>{let h=7;for(const c of o.id+o.date+o.a)h=(h*31+c.charCodeAt(0))%1000000;return String(h).padStart(6,'0')};
+const doorFrom=o=>at(o.date,o.a)-S.set.iot.pre*60e3;
+const doorOpen=o=>Date.now()>=doorFrom(o)&&Date.now()<=at(o.date,o.b);
+function qrSvg(s,n=25){let h=0;for(const c of s)h=(h*131+c.charCodeAt(0))>>>0;const r=()=>(h=(h*1103515245+12345)>>>0)/4294967296;let p='';
+  const cor=(x,y)=>x<8&&y<8?[x,y]:x>=n-8&&y<8?[x-(n-7),y]:x<8&&y>=n-8?[x,y-(n-7)]:null;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=cor(x,y);let on;if(c){const[a,b]=c;on=a>=0&&b>=0&&a<7&&b<7&&(a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5))}else on=r()<.5;if(on)p+=`M${x} ${y}h1v1h-1z`}
+  return `<svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="進場 QR 碼"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${p}" fill="#16212e"/></svg>`}
+/* 某場地某日的使用：已付款的預約與課程 */
+const usesOf=(s,d)=>[...S.orders.filter(o=>o.type==='space'&&o.space===s&&o.date===d&&o.status==='paid').map(o=>({a:o.a,b:o.b,who:o.name,o})),...S.events.filter(e=>e.space===s&&e.status!=='cancelled').flatMap(e=>e.sessions.filter(q=>q.date===d).map(q=>({a:q.a,b:q.b,who:e.title,e})))].sort((x,y)=>x.a-y.a);
+function iotNow(s){const d=today(),t=Date.now(),p=S.set.iot;const us=usesOf(s,d);const cur=us.find(u=>t>=at(d,u.a)-p.pre*60e3&&t<=at(d,u.b)+p.post*60e3);const next=us.find(u=>at(d,u.a)>t);const m=S.iot[s]||{};
+  const st=k=>m[k]==null?!!cur:m[k];return{cur,next,light:st('light'),ac:st('ac'),man:m}}
+const invHtml=o=>o.invs?.length?o.invs.map(x=>`<span class="invl"><b>${esc(x.no)}</b>${INVK[x.k]} ${x.k==='void'?'':money(x.amt)}</span>`).join(''):o.status==='pending'?'確認入帳後開立':o.status==='cancelled'?'未付款，不開立':'—';
 function seed(){
   let x=20261215;const R=()=>{x|=0;x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const T=today(),now=Date.now();
-  S={v:1,kinds:KINDS(),levels:LEVELS(),me:null,seq:1000,
-    set:{cancelH:48,ahead:60,notice:'開放季繳時段申請，請洽官方 LINE。',holidays:['2026-12-25','2027-01-01']},
+  S={v:1,kinds:KINDS(),levels:LEVELS(),me:null,seq:1000,invSeq:0,iot:{court:{},machine:{}},iotLog:[],coupons:[],
+    set:{iot:{pre:10,post:10,temp:26},tiers:[{d:7,pct:100},{d:2,pct:50}],cancelH:48,ahead:60,notice:'開放季繳時段申請，請洽官方 LINE。',holidays:['2026-12-25','2027-01-01']},
     spaces:[
       {id:'court',name:'整面球場',short:'球場',img:'court.jpg',open:true,desc:'左右緩衝各 1.8 米、前後 2.5 米，挑高 9 米。不含發球機區。',gear:['球拍免費借用','藍牙喇叭','冷氣與風扇','飲水機','獨立廁所','門口可停 2 台車'],
        wd:[[0,2,880],[6,18,880],[18,24,1190]],we:[[0,2,1190],[6,18,1190],[18,24,1190]],max:20},
@@ -93,7 +123,13 @@ function seed(){
   S.blocks=[{id:'B1',space:'machine',date:addD(T,2),a:9,b:11,why:'發球機保養'}];
   for(let d=-27;d<=14;d++)for(const sp of S.spaces){const day=addD(T,d),hol=isHol(day);let h=6;
     while(h<23){const len=sp.id==='court'?2:1+(R()*2|0);let p=h>=18?.72:hol&&h>8?.6:h>8?.3:.1;if(d>3)p*=Math.max(.25,1-d/16);if(sp.id==='machine')p*=.75;
-      if(R()<p&&h+len<=24&&free(sp.id,day,h,h+len))O(1+(R()*11|0),sp.id,day,h,h+len,{pay:R()<.7?'信用卡':'轉帳'});h+=len}}
+      if(R()<p&&h+len<=24&&free(sp.id,day,h,h+len))O(1+(R()*11|0),sp.id,day,h,h+len,{pay:(r=>r<.45?'信用卡':r<.7?'Apple Pay':'轉帳')(R())});h+=len}}
+  S.coupons=[{code:'NEWPICK100',kind:'amt',val:100,scope:'all',min:500,until:addD(T,90),limit:300,once:true,on:true,note:'新會員首單',seed:57},
+    {code:'MORNING15',kind:'pct',val:15,scope:'space',min:0,until:addD(T,60),limit:0,once:false,on:true,note:'早場推廣',seed:23},
+    {code:'OPENPLAY50',kind:'amt',val:50,scope:'event',min:0,until:addD(T,30),limit:100,once:true,on:true,note:'第一次參加 Open Play',seed:41},
+    {code:'XMAS2026',kind:'pct',val:20,scope:'all',min:1000,until:'2026-12-26',limit:50,once:true,on:true,note:'聖誕活動',seed:50}];
+  S.orders.forEach(o=>{if(o.refund&&o.rfAmt==null)Object.assign(o,{rfPct:100,rfAmt:o.amount})});
+  S.orders.forEach(o=>{if(o.status==='paid'||o.refund)issueInv(o,o.made)});
 }
 const load=()=>{try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}if(!S||S.v!==1){seed();save()}if(!S.kinds||!S.levels){S.kinds=S.kinds||KINDS();S.levels=S.levels||LEVELS();save()}if(S.members.some(m=>!m.joined)){S.members.forEach((m,i)=>m.joined=m.joined||joinOf(i));save()}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -114,6 +150,12 @@ const regs=e=>S.orders.filter(o=>o.event===e.id&&o.status!=='cancelled');
 const seats=e=>regs(e).reduce((n,o)=>n+(o.people||1),0);
 const left=e=>Math.max(0,e.cap-seats(e));
 const evOver=e=>at(e.sessions[0].date,e.sessions[0].a)<Date.now();
+/* 分段退費：依開始前天數決定退款比例 */
+const tiersOf=()=>[...S.set.tiers].sort((a,b)=>b.d-a.d);
+const rfPct=o=>{const h=(at(o.date,o.a)-Date.now())/3600e3;for(const t of tiersOf())if(h>=t.d*24)return t.pct;return 0};
+const rfOf=o=>{const p=o.status==='paid'?rfPct(o):0;return{pct:p,amt:Math.round(o.amount*p/100)}};
+const pctT=p=>p>=100?'全額退款':p<=0?'不退款':`退 ${p}%`;
+const tierText=()=>{const t=tiersOf();return '開始前 '+t.map((x,i)=>`${i?`${x.d}–${t[i-1].d} 天`:`${x.d} 天以上`}${pctT(x.pct)}`).join('、')+(t.at(-1).d>0?`、${t.at(-1).d} 天內不退款`:'')};
 const canCancel=o=>at(o.date,o.a)-Date.now()>=S.set.cancelH*3600e3;
 const isPast=o=>{const e=o.type==='event'&&ev(o.event);const l=e?e.sessions[e.sessions.length-1]:o;return at(l.date,l.b)<Date.now()};
 const stOf=o=>o.status==='cancelled'?['已取消'+(o.refund?'・'+o.refund:''),'off']:o.status==='pending'?['待確認轉帳','warn']:isPast(o)?['已完成','off']:['預約成功','ok'];
