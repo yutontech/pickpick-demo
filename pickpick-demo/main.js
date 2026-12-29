@@ -8,7 +8,7 @@ const route=()=>{const r=location.hash.slice(1)||'start';return V[r]?r:'start'};
 const isA=()=>route().startsWith('admin');
 let last;
 function draw(){const r=route(),a=isA(),y=scrollY,keep={};document.querySelectorAll('#app .scroll').forEach((e,i)=>keep[i]=e.scrollLeft);
-  $('#app').innerHTML=`<div class="demo"><span>${TOUR?'自動導覽中・資料為範例':'提案示意・宇桐科技製作・資料為範例'}</span><div>${r==='start'?'':`<a href="#${a?'home':'admin'}">${a?'看客人前台':'看店家後台'}</a><a href="#start">${ic('swap',15)}切換身分</a>`}<button data-a="reset">${ic('redo',15)}重置</button></div></div>`+V[r]();
+  $('#app').innerHTML=`<div class="demo"><span>${TOUR?'自動導覽中・資料為範例':'提案示意・宇桐科技製作・資料為範例'}</span><div>${r==='start'?'':`<a href="#${a?'home':'admin'}">${a?'看前台':'看店家後台'}</a><a href="#start">${ic('swap',15)}切換身分</a>`}<button data-a="reset">${ic('redo',15)}重置</button></div></div>`+V[r]();
   if(last===r){scrollTo(0,y);document.querySelectorAll('#app .scroll').forEach((e,i)=>e.scrollLeft=keep[i]||0)}else scrollTo(0,0);last=r;
   document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent);
   document.body.classList.toggle('isadm',a)}
