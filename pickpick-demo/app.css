@@ -101,7 +101,7 @@ body.touring #app{padding-bottom:230px}
 .tour-c button:disabled{opacity:.35;cursor:default}
 .tour-c .tour-main{margin-left:auto;background:#fff;color:#2B3440;font-weight:500;padding:0 16px}
 .tour-c .tour-main:hover{background:#E9EEF4!important}
-#tour-ring{position:fixed;z-index:30;pointer-events:none;border-radius:22px;background:rgba(0,105,219,.035);box-shadow:0 0 0 1.5px rgba(0,105,219,.22),0 0 0 7px rgba(0,105,219,.06),0 18px 48px rgba(0,105,219,.10);opacity:0;transition:opacity .45s ease}
+#tour-ring{position:fixed;z-index:30;pointer-events:none;border-radius:30px;background:rgba(0,105,219,.035);box-shadow:0 0 0 1.5px rgba(0,105,219,.22),0 0 0 7px rgba(0,105,219,.06),0 18px 48px rgba(0,105,219,.10);opacity:0;transition:opacity .45s ease}
 #tour-ring.on{opacity:1;animation:ring 2.8s ease-in-out infinite}
 @keyframes ring{50%{box-shadow:0 0 0 1.5px rgba(0,105,219,.30),0 0 0 11px rgba(0,105,219,.05),0 18px 48px rgba(0,105,219,.12)}}
 .tour-hover{background-color:#F4F7FB!important}
