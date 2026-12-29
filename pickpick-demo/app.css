@@ -164,3 +164,4 @@ body.touring #app{padding-bottom:230px}
 
 .rfbox{background:var(--soft);border-radius:12px;padding:12px 14px}.rfbox b{font-size:18px}.rfbox small{display:block;color:var(--mut);margin-top:6px;font-size:13px}
 .tiers{border:0;padding:0;margin:0}.tiers legend{font-weight:500;margin-bottom:6px}.tier{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.tier input{width:76px}
+.gst{border:0;padding:0;margin:0 0 4px;display:grid;gap:12px}.gst legend{font-weight:500;margin-bottom:8px}
