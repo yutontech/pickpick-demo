@@ -70,7 +70,7 @@ const cpState=c=>!c.on?['已停用','off']:c.until<today()?['已過期','off']:c
 const cpText=c=>c.kind==='amt'?`折抵 ${money(c.val)}`:`打 ${(100-c.val)/10} 折`;
 const CPS={all:'全部',space:'場地預約',event:'課程活動'};
 function cpCheck(code,scope,amt,mid){const k=(code||'').trim().toUpperCase();if(!k)return{msg:''};const c=S.coupons.find(x=>x.code===k);if(!c)return{msg:'找不到這個優惠碼'};const st=cpState(c)[0];if(st!=='使用中')return{msg:'這個優惠碼'+st};
-  if(c.scope!=='all'&&c.scope!==scope)return{msg:`這個優惠碼只能用在${CPS[c.scope]}`};if(amt<c.min)return{msg:`消費滿 ${money(c.min)} 才能使用`};if(c.once&&mid&&S.orders.some(o=>o.mid===mid&&o.cpn?.code===k&&o.status!=='cancelled'))return{msg:'每位會員限用一次，你已經用過了'};
+  if(c.scope!=='all'&&c.scope!==scope)return{msg:`這個優惠碼只能用在${CPS[c.scope]}`};if(amt<c.min)return{msg:`消費滿 ${money(c.min)} 才能使用`};if(c.once&&mid&&S.orders.some(o=>(o.mid||'tel:'+tel(o.phone||''))===mid&&o.cpn?.code===k&&o.status!=='cancelled'))return{msg:'每人限用一次，你已經用過了'};
   const off=Math.min(amt,c.kind==='amt'?c.val:Math.round(amt*c.val/100));return{c,off,msg:`已套用 ${k}，${c.kind==='pct'?cpText(c)+'，':''}折 ${money(off)}`}}
 const withCpn=(q,d,scope,mid)=>{const r=cpCheck(d.cpn,scope,q.amount,mid);return r.c?{...q,amount:q.amount-r.off,cpn:{code:r.c.code,off:r.off}}:q};
 const INVK={issue:'開立',extra:'補差額開立',ext:'加時開立',allow:'折讓',void:'作廢'};
