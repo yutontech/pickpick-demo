@@ -58,8 +58,6 @@ const A={
   addfriend(){const m=me();if(!m)return;m.line={...(m.line||{uid:'U'+m.id,name:m.name}),friend:true};save();close();toast('已加入官方 LINE 好友');const f=after;after=null;if(f)f();else draw()},
   guest(){const f=GF;after=null;GF=null;if(f)f()},
   cpnew(v){cpDlg(v)},
-  wait(v){need(()=>{close();if(S.wait.some(x=>x.e===v&&x.mid===S.me)||regs(ev(v)).some(o=>o.mid===S.me))return toast('你已經在名單裡了');S.wait.push({e:v,mid:S.me,t:Date.now()});done2('已加入候補')})},
-  unwait(v){S.wait=S.wait.filter(x=>!(x.e===v&&x.mid===S.me));done2('已取消候補')},
   login(){S.me='M1';logged()},logout(){S.me=null;done2('已登出')},
   last5(v){open(`${dlgHead('回報轉帳')}<form class="form" data-f="last5" data-v="${v}"><label>匯款帳號末五碼<input id="l5" name="n" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="請輸入 5 位數字"></label><button class="btn big">送出</button></form>`)},
   again(v){const o=ord(v);Object.assign(U,{space:o.space,date:addD(today(),1),from:null,a:null,b:null,people:o.people});location.hash='book'},
@@ -87,10 +85,9 @@ const A={
   evedit:evDlg,tags:tagDlg,
   kdel(v){const k=tl()[v],n=tn(k.name),t=TG[W.tg].t;if(!n){tl().splice(v,1);return kset(`已刪除「${k.name}」`)}open(`${dlgHead('刪除「'+esc(k.name)+'」')}<p>有 ${n} 個活動使用這個${t}，刪除前要先換成別的${t}。</p><form class="form" data-f="kmove" data-v="${v}"><label>改成<select name="to" id="kto">${tl().filter(x=>x!==k).map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></label><div class="act"><button class="btn">更換並刪除</button><button type="button" class="btn ghost" data-a="tags">返回</button></div></form>`)},
   evcancel(v){const e=ev(v);ask('取消這個活動？',`${esc(e.title)} 有 ${seats(e)} 人報名，已付款的會列入待退款，場地時段會釋出。`,'evcok',v,'確定取消')},
-  evcok(v){const e=ev(v);regs(e).forEach(o=>{if(o.status==='paid')Object.assign(o,{refund:'待退款',rfPct:100,rfAmt:o.amount});o.status='cancelled'});e.status='cancelled';S.wait=S.wait.filter(x=>x.e!==v);close();done2('活動已取消')},
-  promote(v){const[e,m]=v.split('|'),x=ev(e),b=mem(m),s=x.sessions[0];if(!left(x))return;W.ev=e;S.wait=S.wait.filter(q=>!(q.e===e&&q.mid===m));S.orders.push({id:'PP'+(++S.seq),type:'event',event:e,space:x.space,date:s.date,a:s.a,b:s.b,people:1,base:x.price,extra:0,amount:x.price,pay:'轉帳',status:'pending',last5:'',mid:m,name:b.name,phone:b.phone,made:Date.now()});done2(`${b.name} 已遞補，等待付款`)},
+  evcok(v){const e=ev(v);regs(e).forEach(o=>{if(o.status==='paid')Object.assign(o,{refund:'待退款',rfPct:100,rfAmt:o.amount});o.status='cancelled'});e.status='cancelled';close();done2('活動已取消')},
   mst(v){W.mst=v;draw()},mview:mviewDlg,medit:meditDlg,
-  moff(v){const m=mem(v);if(m.off){m.off=false;save();draw();mviewDlg(v);return toast(`${m.name} 已恢復使用`)}const n=S.orders.filter(o=>o.mid===v&&o.status!=='cancelled'&&!isPast(o)).length;ask(`停用 ${esc(m.name)}？`,`停用後不能線上預約、報名或候補，歷史紀錄會保留，隨時可以恢復。${n?`已成立的 ${n} 筆預約不會自動取消。`:''}`,'moffok',v,'確定停用')},
+  moff(v){const m=mem(v);if(m.off){m.off=false;save();draw();mviewDlg(v);return toast(`${m.name} 已恢復使用`)}const n=S.orders.filter(o=>o.mid===v&&o.status!=='cancelled'&&!isPast(o)).length;ask(`停用 ${esc(m.name)}？`,`停用後不能線上預約或報名，歷史紀錄會保留，隨時可以恢復。${n?`已成立的 ${n} 筆預約不會自動取消。`:''}`,'moffok',v,'確定停用')},
   moffok(v){const m=mem(v);m.off=true;save();draw();mviewDlg(v);toast(`${m.name} 已停用`)}
 };
 const monday=d=>addD(d,-((dow(d)+6)%7));
@@ -100,7 +97,7 @@ const F={
   kadd(d){const n=d.name.trim(),b=kbad(n,-1);if(b)return toast(b);tl().push({name:n,color:d.color});kset(`已新增「${n}」`)},
   kmove(d,v){const k=tl()[v],f=W.tg;S.events.forEach(e=>{if(e[f]===k.name)e[f]=d.to});tl().splice(v,1);kset(`已刪除「${k.name}」，活動改為「${d.to}」`)},
   pay(d,v,f){const G=guestOf(d,f);if(G===false)return;if(!free(U.space,U.date,U.a,U.b)||at(U.date,U.a)<=Date.now()){close();return toast('這個時段剛被訂走了，請重新選擇')}const o=newOrder({type:'space',space:U.space,date:U.date,a:U.a,b:U.b,people:U.people,...withCpn(quote(U.space,U.date,U.a,U.b,U.people),d,'space',cpKey(d)),pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid',...G});if(me())Object.assign(me(),{pay:d.pay,inv:d.inv});U.a=U.b=null;U.tab='up';save();draw();done(o)},
-  reg(d,v,f){const G=guestOf(d,f);if(G===false)return;const e=ev(v),s=e.sessions[0],n=Math.max(1,+d.n||1),g=(d.guests||'').split(/[\n,，、]+/).map(x=>x.trim()).filter(Boolean).slice(0,n-1);if(left(e)<n){close();return toast(left(e)?`名額只剩 ${left(e)} 個，請減少人數`:'名額剛好滿了，可以改為候補')}const o=newOrder({type:'event',event:v,space:e.space,date:s.date,a:s.a,b:s.b,people:n,guests:g,...withCpn({base:e.price,amount:e.price*n},d,'event',cpKey(d)),pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid',...G});if(me())Object.assign(me(),{pay:d.pay,inv:d.inv});U.tab='up';save();draw();done(o)},
+  reg(d,v,f){const G=guestOf(d,f);if(G===false)return;const e=ev(v),s=e.sessions[0],n=Math.max(1,+d.n||1),g=(d.guests||'').split(/[\n,，、]+/).map(x=>x.trim()).filter(Boolean).slice(0,n-1);if(left(e)<n){close();return toast(left(e)?`名額只剩 ${left(e)} 個，請減少人數`:'名額剛好滿了')}const o=newOrder({type:'event',event:v,space:e.space,date:s.date,a:s.a,b:s.b,people:n,guests:g,...withCpn({base:e.price,amount:e.price*n},d,'event',cpKey(d)),pay:d.pay,inv:d.inv,status:d.pay==='轉帳'?'pending':'paid',...G});if(me())Object.assign(me(),{pay:d.pay,inv:d.inv});U.tab='up';save();draw();done(o)},
   join(d){if(tel(d.phone).length<9)return toast('請輸入完整的手機號碼');if(dupTel(d.phone))return toast('這支手機已經是會員，請直接登入');const id='M'+(S.members.length+1);S.members.push({id,name:d.name.trim(),phone:d.phone.trim(),email:d.email,level:'2.0',note:'',joined:today()});S.me=id;logged()},
   profile(d){if(tel(d.phone).length<9)return toast('請輸入完整的手機號碼');if(dupTel(d.phone,S.me))return toast('這支手機已經是其他會員');Object.assign(me(),d);syncM(me());done2('已儲存')},
   last5(d,v){const o=ord(v);(o.grp?S.orders.filter(y=>y.grp===o.grp&&y.status==='pending'):[o]).forEach(y=>y.last5=d.n);close();done2('已通知店家')},
