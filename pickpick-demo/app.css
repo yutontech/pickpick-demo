@@ -166,3 +166,13 @@ body.touring #app{padding-bottom:230px}
 .tiers{border:0;padding:0;margin:0}.tiers legend{font-weight:500;margin-bottom:6px}.tier{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.tier input{width:76px}
 .gst{border:0;padding:0;margin:0 0 4px;display:grid;gap:12px}.gst legend{font-weight:500;margin-bottom:8px}
 .findlink{text-align:center;margin-top:18px;color:var(--mut)}.found{padding-top:0}.found h2{margin-bottom:12px}
+/* 購物車 */
+.two-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two-btn .btn{padding-left:8px;padding-right:8px}.two-btn .btn svg{margin-right:4px;vertical-align:-3px}
+.cartb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--hd)}.cartb:hover,.cartb[aria-current]{background:var(--soft)}.cartb em{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--p);color:#fff;font:600 11px/18px system-ui,sans-serif;font-style:normal;text-align:center}
+.slot.inc{background:var(--pt)}.slot.inc small{color:var(--p)}
+.cadd{display:block;margin:6px auto 0;font-size:14px}
+.clist{display:grid;gap:10px;margin:14px 0}.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px 18px}.clist li.bad{outline:2px solid #f3c1cf}.clist h3{margin:4px 0 2px;font-size:17px}.clist p{margin:0}.cr{display:grid;justify-items:end;gap:6px}.cr .step b{min-width:44px;text-align:center;font-weight:500}.camt{font-size:18px;color:var(--hd)}.cbad{color:var(--p);font-weight:500;margin-top:4px!important}
+.ctot{background:#fff;border-radius:14px;padding:18px;display:grid;gap:10px}.cmore{display:flex;justify-content:center;gap:20px}
+.cpay{display:grid;gap:8px;margin:4px 0 10px;padding:0}.cpay li{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:10px;padding:10px 12px}.cpay small{display:block;color:var(--mut);font-size:13px}
+.cdone{display:grid;gap:6px;text-align:left;margin:6px 0 12px;padding:0}.cdone li{background:var(--soft);border-radius:10px;padding:8px 12px}.cdone span{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.top>.cartb{margin-left:auto}.top>.cartb+.btn{margin-left:0}.clist li{grid-template-columns:1fr}.cr{grid-template-columns:auto 1fr auto;justify-items:start;align-items:center}.camt{justify-self:end}}
