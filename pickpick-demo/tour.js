@@ -11,6 +11,7 @@ function tourSlot() {
   return [addD(today(), 1), 8];
 }
 function tourPick() { if (!TOUR.slot) TOUR.slot = tourSlot(); const [d, h] = TOUR.slot; Object.assign(U, { space: 'court', date: d, from: null, people: 4 }); return h; }
+function tourCart() { const out = [], d0 = addD(today(), 2); for (const [s, n] of [['court', 2], ['machine', 1]]) for (let k = 0; k < 6 && out.length < (s === 'court' ? 1 : 2); k++) { const d = addD(d0, k); const h = [9, 10, 14, 15, 11, 16].find(h => free(s, d, h, h + n)); if (h != null) out.push({ k: 'space', space: s, date: d, a: h, b: h + n, people: s === 'court' ? 4 : 1 }); } const e = tourEv(); if (e) out.push({ k: 'event', event: e.id, n: 2 }); return out; }
 function tourSel() { const h = tourPick(); U.a = h; U.b = h + 2; }
 const tourEv = () => evs().find(e => left(e) >= 2 && !regs(e).some(o => o.mid === 'M1')) || evs().find(e => left(e) >= 2);
 
@@ -30,9 +31,10 @@ const TOUR_STEPS = [
   { say: '前往課程活動', via: '.top nav a[href="#events"]', h: 'events', who: '會員', t: '課程與揪團', d: '依類型篩選課程、Open Play 和包場活動，看得到剩餘名額；額滿可以加入候補。', after: () => { S.me = 'M1'; U.kind = '全部'; draw(); }, spot: '.evs', hv: '.ev' },
   { say: '報名這堂課', via: () => $(`[data-a=reg][data-v="${tourEv()?.id}"]`), h: 'events', who: '會員', t: '一次多人報名', d: '可以一次幫朋友一起報名：選人數、填同行者姓名，金額自動乘上人數，名額依人數扣。', after: () => { S.me = 'M1'; draw(); const e = tourEv(); if (e) A.reg(e.id); },
     act: async () => { const p = $('[data-a=rn][data-v="1"]'); if (!p) return; curSay('報名 2 人'); await curClick(p); if (!tourOn(9)) return; A.rn('1'); const g = $('#rg'); if (g) { await curTo(g); if (tourOn(9)) g.value = '王小明'; } curSay(''); } },
+  { say: '打開購物車', via: '.cartb', h: 'cart', who: '會員', t: '購物車一次結帳', d: '不同天、不同場地的時段和課程可以先放進購物車，最後一次付款、開一張發票；優惠碼依適用範圍自動計算。時段被別人訂走會先標出來，結帳不會失敗。', after: () => { S.me = 'M1'; S.cart = tourCart(); save(); draw(); }, spot: '.cartp', hv: '.clist li' },
   { say: '切換到店家後台', via: '.demo a[href="#admin"]', h: 'admin', who: '店家', t: '今日總覽', d: '今天的營收、預約、使用率和待處理事項。會員剛剛用轉帳訂的場地，出現在「待確認轉帳」。', spot: '.kpi', hv: '.tasks li' },
   { h: 'admin', who: '店家', t: '確認轉帳入帳', d: '對完末五碼按「確認入帳」，會員的預約就成立，會員中心同步更新。', spot: '.adm .cols',
-    act: async () => { const id = TOUR.oid && ord(TOUR.oid)?.status === 'pending' ? TOUR.oid : S.orders.find(o => o.status === 'pending')?.id; const b = id && $(`[data-a=paid][data-v="${id}"]`); if (!b) return; curSay('確認入帳'); await curClick(b); if (tourOn(11)) A.paid(id); curSay(''); } },
+    act: async () => { const id = TOUR.oid && ord(TOUR.oid)?.status === 'pending' ? TOUR.oid : S.orders.find(o => o.status === 'pending')?.id; const b = id && $(`[data-a=paid][data-v="${id}"]`); if (!b) return; curSay('確認入帳'); await curClick(b); if (tourOn(12)) A.paid(id); curSay(''); } },
   { say: '前往行事曆', via: '.side a[href="#admin-cal"]', h: 'admin-cal', who: '店家', t: '週行事曆', d: '場地預約、待確認轉帳、課程活動、關閉時段用顏色區分。點空白時段可以代客預約或關閉時段，也能一次建立 12 週季繳。', spot: '.cal', hv: '.cal .bk' },
   { say: '前往課程活動', via: '.side a[href="#admin-events"]', h: 'admin-events', who: '店家', t: '報名名單與候補', d: '每個活動的報名人數、同行者和候補名單一覽；有人取消時一鍵遞補。', after: () => { W.ev = 'E2'; draw(); }, spot: '.evadm details[open]', hv: '.evadm details[open] .tasks li' },
   { say: '管理標籤', via: '[data-a=tags]', h: 'admin-events', who: '店家', t: '類型與程度自己管理', d: '課程、Open Play、包場活動這些類型，以及程度標籤，名稱和顏色都能自己新增、改名，前台同步更新。', after: () => { W.ev = 'E2'; draw(); tagDlg('kind'); } },
