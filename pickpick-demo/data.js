@@ -122,7 +122,7 @@ function seed(){
   O(6,'court',addD(T,5),14,16,{status:'cancelled',refund:'待退款'});
   const reg=(e,ms)=>ms.forEach(x=>{const[i,n,g]=Array.isArray(x)?x:[x,1,[]],ev=S.events.find(q=>q.id===e),m=S.members[i];S.orders.push({id:'PP'+(++S.seq),type:'event',event:e,space:ev.space,date:ev.sessions[0].date,a:ev.sessions[0].a,b:ev.sessions[0].b,people:n,guests:g,base:ev.price,extra:0,amount:ev.price*n,pay:'信用卡',status:'paid',mid:m.id,name:m.name,phone:m.phone,made:Math.min(now,at(ev.sessions[0].date,9))-(2+i)*86400e3})});
   reg('E1',[1,2,[4,2,['張小美']],5,7]);reg('E2',[1,2,3,4,5,6,7,8]);reg('E3',[2,9,10]);reg('E4',[0,3,7,11]);reg('E5',[3,5,7,9,11]);reg('E6',[[4,6,['同事 A','同事 B','同事 C','同事 D','同事 E']],8]);reg('E7',[1,3,5,6,8,9,11]);reg('E8',[2,4,6,7,9,10]);
-  S.wait=[{e:'E2',mid:'M10',t:now-86400e3},{e:'E2',mid:'M1',t:now-40e6}];
+  S.wait=[];
   S.blocks=[{id:'B1',space:'machine',date:addD(T,2),a:9,b:11,why:'發球機保養'}];
   for(let d=-27;d<=14;d++)for(const sp of S.spaces){const day=addD(T,d),hol=isHol(day);let h=6;
     while(h<23){const len=sp.id==='court'?2:1+(R()*2|0);let p=h>=18?.72:hol&&h>8?.6:h>8?.3:.1;if(d>3)p*=Math.max(.25,1-d/16);if(sp.id==='machine')p*=.75;
