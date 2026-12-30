@@ -1,6 +1,6 @@
 /* 共用：工具、範例資料、計價與時段邏輯 */
 'use strict';
-const KEY='pickpick-demo-v9';
+const KEY='pickpick-demo-v10';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -44,7 +44,7 @@ const I = {
   cart: '<path d="M3 4h2.2l2.3 11h10.3l2-8H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>'
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-Object.assign(I,{door:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M15 12h.01M3 21h18"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',plus:'<path d="M12 5v14M5 12h14"/>',tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',chat:'<path d="M12 4c-4.970 0-9 3.130-9 7 0 2.400 1.560 4.520 3.940 5.780L6 20l3.700-2.300c.750.140 1.520.200 2.300.200 4.970 0 9-3.130 9-7s-4.030-7-9-7z"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>'});
+Object.assign(I,{door:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M15 12h.01M3 21h18"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',plus:'<path d="M12 5v14M5 12h14"/>',tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',chat:'<path d="M12 4c-4.970 0-9 3.130-9 7 0 2.400 1.560 4.520 3.940 5.780L6 20l3.700-2.300c.750.140 1.520.200 2.300.200 4.970 0 9-3.130 9-7s-4.030-7-9-7z"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',flag:'<path d="M5 22V4M5 4h13l-3 4.5L18 13H5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',gear2:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',dash:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.4-5 7-5s6.200 1.500 7 5M16 4.700a3.500 3.500 0 0 1 0 6.600M18 15.300c2 .7 3.400 2.200 4 4.700"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.300-2.800-1.300-1.700 0-2.800.9-2.800 2.100 0 2.900 5.800 1.600 5.800 4.300 0 1.300-1.200 2.200-3 2.200-1.400 0-2.500-.6-3-1.500M12 6v1.900M12 16.300V18"/>'});
 let S;
 
 const COLORS=[['ok','綠色'],['pink','粉紅'],['blue','藍色'],['warn','黃色'],['purple','紫色'],['off','灰色']];
@@ -133,6 +133,9 @@ function seed(){
     {code:'XMAS2026',kind:'pct',val:20,scope:'all',min:1000,until:'2026-12-26',limit:50,once:true,on:true,note:'聖誕活動',seed:50}];
   S.orders.forEach(o=>{if(o.refund&&o.rfAmt==null)Object.assign(o,{rfPct:100,rfAmt:o.amount})});
   S.orders.forEach(o=>{if(o.status==='paid'||o.refund)issueInv(o,o.made)});
+  S.set.pts=PTS0();S.pts=[];S.members.forEach(m=>ptAdd(m.id,S.set.pts.signup,'新會員禮','',at(m.joined,12)));S.orders.filter(o=>o.status==='paid'&&o.made<now).sort((a,b)=>a.made-b.made).forEach(o=>ptEarn(o,o.made));
+  [['M1',30,3],['M3',20,9],['M5',15,15]].forEach(([m,n,d])=>ptAdd(m,-n,'點數折抵','',now-d*86400e3));
+  [['M1',60,350],['M2',40,345],['M6',30,355]].forEach(([m,n,d])=>{ptAdd(m,n,'店家調整','',now-d*86400e3);ptLog().at(-1).note='週年活動贈點'});
 }
 const load=()=>{try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}if(!S||S.v!==1){seed();save()}if(!S.kinds||!S.levels){S.kinds=S.kinds||KINDS();S.levels=S.levels||LEVELS();save()}if(S.members.some(m=>!m.joined)){S.members.forEach((m,i)=>m.joined=m.joined||joinOf(i));save()}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -164,3 +167,21 @@ const isPast=o=>{const e=o.type==='event'&&ev(o.event);const l=e?e.sessions[e.se
 const stOf=o=>o.status==='cancelled'?['已取消'+(o.refund?'・'+o.refund:''),'off']:o.status==='pending'?['待確認轉帳','warn']:isPast(o)?['已完成','off']:['預約成功','ok'];
 const chip=([t,c])=>`<span class="chip ${c}">${esc(t)}</span>`;
 const what=o=>o.type==='event'?ev(o.event)?.title:sp(o.space).name;
+
+/* 會員點數：消費得點、付款折抵、到期與取消扣回；規則由店家在後台設定，改規則只影響之後的訂單 */
+const PTS0=()=>({on:true,earn:100,val:1,max:30,exp:12,signup:50,stack:true});
+const ptSet=()=>S.set.pts||(S.set.pts=PTS0());
+const ptLog=()=>S.pts||(S.pts=[]);
+const addMo=(d,n)=>{const x=toD(d);x.setMonth(x.getMonth()+n);return iso(x)};
+function ptAdd(mid,d,why,oid,t){if(!mid||!d)return;const p=ptSet(),tt=t||Date.now();ptLog().push({mid,d,why,oid:oid||'',t:tt,exp:d>0&&p.exp?addMo(iso(new Date(tt)),p.exp):''})}
+/* 餘額：先到期的點數先用，過期的不能用 */
+function ptOf(mid){const L=ptLog().filter(x=>x.mid===mid).sort((a,b)=>a.t-b.t),lots=[],T=today();let debt=0;
+  for(const x of L){if(x.d>0){lots.push({n:x.d,exp:x.exp||'9999-12-31'});continue}let r=-x.d;const day=iso(new Date(x.t));lots.sort((a,b)=>a.exp<b.exp?-1:a.exp>b.exp?1:0);for(const l of lots){if(l.exp<day||!l.n)continue;const a=Math.min(l.n,r);l.n-=a;r-=a;if(!r)break}debt+=r}
+  const live=lots.filter(l=>l.n>0&&l.exp>=T),bal=Math.max(0,live.reduce((n,l)=>n+l.n,0)-debt),lim=addD(T,30),sl=live.filter(l=>l.exp<=lim).sort((a,b)=>a.exp<b.exp?-1:1);
+  return{bal,soon:Math.min(bal,sl.reduce((n,l)=>n+l.n,0)),soonAt:sl[0]?.exp||'',hist:L}}
+const ptMax=(mid,amt,cpn)=>{const p=ptSet();if(!p.on||!mid||(cpn&&!p.stack))return 0;return Math.max(0,Math.min(ptOf(mid).bal,Math.floor(amt*p.max/100/p.val)))};
+const withPt=(q,d)=>{const n=Math.max(0,Math.min(Math.floor(+d.pt||0),ptMax(S.me,q.amount,!!q.cpn)));return n?{...q,amount:q.amount-n*ptSet().val,ptUse:n,ptOff:n*ptSet().val}:q};
+const ptGot=o=>ptLog().filter(x=>x.oid===o.id&&x.d>0&&x.why.endsWith('得點')).reduce((n,x)=>n+x.d,0);
+function ptEarn(o,t){const p=ptSet();if(!p.on||!o.mid||o.status!=='paid'||ptLog().some(x=>x.oid===o.id&&x.why==='消費得點'))return;ptAdd(o.mid,Math.floor(o.amount/p.earn),'消費得點',o.id,t)}
+function ptCancel(o,pct){if(!o.mid)return;const g=ptGot(o);if(g)ptAdd(o.mid,-g,'取消扣回',o.id);if(o.ptUse){const b=Math.round(o.ptUse*pct/100);if(b)ptAdd(o.mid,b,'取消退回點數',o.id)}}
+const ptRule=p=>`每消費 ${money(p.earn)} 得 1 點，1 點折 ${money(p.val)}，每筆最多折 ${p.max}%${p.exp?`，點數 ${p.exp} 個月內有效`:'，點數不會到期'}${p.stack?'':'，不能和優惠碼一起用'}`;
