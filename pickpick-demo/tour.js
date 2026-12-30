@@ -15,7 +15,7 @@ function tourSel() { const h = tourPick(); U.a = h; U.b = h + 2; }
 const tourEv = () => evs().find(e => left(e) >= 2 && !regs(e).some(o => o.mid === 'M1')) || evs().find(e => left(e) >= 2);
 
 const TOUR_STEPS = [
-  { h: 'start', who: '開始', t: '一套系統，三種角色', d: '非會員不用登入就能看空檔、直接預約；會員用 LINE 登入後免填資料，還能管理自己的預約；店家在後台處理訂單、課程、會員與價格。', spot: '.lr>div', hv: '.role' },
+  { h: 'start', who: '開始', t: '一套系統，三種角色', d: '非會員不用登入就能看空檔和價格；預約前要用 LINE 登入並加入官方 LINE，之後免填資料、能管理自己的預約；店家在後台處理訂單、課程、會員與價格。', spot: '.lr>div', hv: '.role' },
   { say: '以客人身分進入', via: '.role', h: 'home', who: '非會員', t: '首頁就能訂場', d: '首頁直接放場地預約與近期課程，客人不用找，一進來就能選時段。', spot: '.hero', hv: '.ht .btn' },
   { say: '前往場地預約', via: '.top nav a[href="#book"]', h: 'book', who: '非會員', t: '選場地、選日期', d: '一次看 7 天，每天還剩幾個時段一目了然，已過的時段自動隱藏；也可以打開月曆看整個月。', after: () => { tourPick(); U.a = U.b = null; draw(); }, spot: '.booker>div', hv: '.day' },
   { h: 'book', who: '非會員', t: '連續時段一次選', d: '點開始時段、再點下一格就能連續預約，右側自動算出場地費；超過人數上限會自動加收。', after: () => { tourPick(); U.a = U.b = null; draw(); },
